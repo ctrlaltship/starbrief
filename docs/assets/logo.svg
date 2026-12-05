@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="216" height="56" viewBox="0 0 216 56" role="img" aria-labelledby="title">
+  <title id="title">starbrief</title>
+  <style>
+    .type { stroke: #505868 }
+    .star { fill: #ae751d }
+    @media (prefers-color-scheme: dark) {
+      .type { stroke: #bfc8d6 }
+      .star { fill: #e9b86a }
+    }
+  </style>
+  <path class="star" d="m18 10 2.7 9.3L30 22l-9.3 2.7L18 34l-2.7-9.3L6 22l9.3-2.7Z"/>
+  <g class="type" fill="none" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M50 24H40q-3 0-3 3t3 3h7q3 0 3 3t-3 3H37"/>
+    <path d="M60 17v15q0 4 4 4h5m-13-12h13"/>
+    <path d="M77 24h8q4 0 4 4v8h-9q-4 0-4-3t4-3h9"/>
+    <path d="M98 36V24m0 5 5-5h6"/>
+    <path d="M117 16v20h8q5 0 5-6t-5-6h-8"/>
+    <path d="M139 36V24m0 5 5-5h6"/>
+    <path d="M160 24v12m0-19v1"/>
+    <path d="M183 36h-8q-5 0-5-6t5-6h4q4 0 4 5v1h-13"/>
+    <path d="M194 36V21q0-5 5-5h4m-13 8h12"/>
+  </g>
+</svg>

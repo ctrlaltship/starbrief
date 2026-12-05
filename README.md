@@ -1,2 +1,25 @@
-# starbrief
-A small Rust CLI for daily GitHub Trending digests, ranked by trending order or stars gained.
+<p align="center">
+  <img src="docs/assets/logo.svg" alt="starbrief" width="216">
+</p>
+
+<p align="center">GitHub Trending in your terminal. JSON for your daily digest.</p>
+
+## Install
+
+```sh
+brew install ctrlaltship/tap/starbrief
+```
+
+[Download for macOS, Linux, or Windows](https://github.com/ctrlaltship/starbrief/releases/latest) · x64 and ARM64
+
+## Run
+
+```sh
+starbrief
+starbrief --language rust --rank both
+starbrief --language all --language go --limit 3 --format json
+```
+
+`trending` follows GitHub’s order. `stars-today` sorts the same page by stars gained today. `both` shows each ranking.
+
+Defaults to the global top five. No token required.
