@@ -178,3 +178,31 @@ fn truncated_transfers_fail_after_one_retry() {
     );
     assert!(error.to_string().contains("request failed"), "{error}");
 }
+
+#[test]
+fn failed_scan_closes_the_other_in_flight_connection() {
+    use std::io::{ErrorKind, Read};
+    let scopes = [Scope::Global, Scope::Language("Slow".into())];
+    let error = serve(
+        |listener| {
+            let first = request(&listener);
+            let second = request(&listener);
+            let (global, mut slow) = if first.1.contains("&l=") {
+                (second.0, first.0)
+            } else {
+                (first.0, second.0)
+            };
+            respond(global, 429, b"");
+            let closed = match slow.read(&mut [0]) {
+                Ok(n) => n == 0,
+                Err(e) => matches!(
+                    e.kind(),
+                    ErrorKind::ConnectionReset | ErrorKind::ConnectionAborted
+                ),
+            };
+            assert!(closed, "pending request should close");
+        },
+        |url| scan_from(url, &scopes).err().unwrap(),
+    );
+    assert!(error.to_string().contains("HTTP 429"));
+}
