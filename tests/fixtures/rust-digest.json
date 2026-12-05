@@ -1,0 +1,48 @@
+{
+  "views": [
+    {
+      "language": "Rust",
+      "ranking": "trending",
+      "repositories": [
+        {
+          "full_name": "dmtrKovalenko/fframes",
+          "url": "https://github.com/dmtrKovalenko/fframes",
+          "description": "programmatic video rendering framework that is actually fast",
+          "language": "Rust",
+          "stars_today": 481,
+          "total_stars": 5504
+        },
+        {
+          "full_name": "google/comprehensive-rust",
+          "url": "https://github.com/google/comprehensive-rust",
+          "description": "This is the Rust course used by the Android team at Google. It provides you the material to quickly teach Rust.",
+          "language": "Rust",
+          "stars_today": 9,
+          "total_stars": 33618
+        }
+      ]
+    },
+    {
+      "language": "Rust",
+      "ranking": "stars-today",
+      "repositories": [
+        {
+          "full_name": "dmtrKovalenko/fframes",
+          "url": "https://github.com/dmtrKovalenko/fframes",
+          "description": "programmatic video rendering framework that is actually fast",
+          "language": "Rust",
+          "stars_today": 481,
+          "total_stars": 5504
+        },
+        {
+          "full_name": "trycua/cua",
+          "url": "https://github.com/trycua/cua",
+          "description": "Scale computer-use 2.0 with open-source drivers, cross-OS sandboxes, and benchmarks for training, evaluation, and data generation.",
+          "language": "Rust",
+          "stars_today": 113,
+          "total_stars": 34295
+        }
+      ]
+    }
+  ]
+}

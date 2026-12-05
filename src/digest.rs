@@ -1,6 +1,6 @@
 use std::{cmp::Reverse, num::NonZeroUsize};
 
-use serde::Serialize;
+use serde::{Deserialize, Serialize};
 
 #[derive(Debug, PartialEq, Eq)]
 pub enum Scope {
@@ -21,7 +21,7 @@ impl Scope {
     }
 }
 
-#[derive(Debug, Serialize)]
+#[derive(Debug, Deserialize, Serialize)]
 pub struct Repository {
     pub full_name: String,
     pub url: String,
@@ -36,7 +36,7 @@ pub struct Listing<'a> {
     pub repositories: Vec<Repository>,
 }
 
-#[derive(Clone, Copy, Serialize)]
+#[derive(Clone, Copy, Debug, Deserialize, Serialize)]
 #[serde(rename_all = "kebab-case")]
 pub enum Ranking {
     Trending,
@@ -52,15 +52,20 @@ impl Ranking {
     }
 }
 
-#[derive(Serialize)]
-pub struct View<'a> {
-    pub language: Option<&'a str>,
+#[derive(Debug, Deserialize, Serialize)]
+pub struct Digest<R = Repository> {
+    pub views: Vec<View<R>>,
+}
+
+#[derive(Debug, Deserialize, Serialize)]
+pub struct View<R = Repository> {
+    pub language: Option<String>,
     pub ranking: Ranking,
-    pub repositories: Vec<&'a Repository>,
+    pub repositories: Vec<R>,
 }
 
 impl Listing<'_> {
-    pub fn rank(&self, ranking: Ranking, limit: NonZeroUsize) -> View<'_> {
+    pub fn rank(&self, ranking: Ranking, limit: NonZeroUsize) -> View<&Repository> {
         let repositories = match ranking {
             Ranking::Trending => self.repositories.iter().take(limit.get()).collect(),
             Ranking::StarsToday => {
@@ -71,9 +76,22 @@ impl Listing<'_> {
             }
         };
         View {
-            language: self.scope.language(),
+            language: self.scope.language().map(str::to_owned),
             ranking,
             repositories,
         }
     }
+}
+
+pub fn valid_repository_name(path: &str) -> bool {
+    let Some((owner, repo)) = path.split_once('/') else {
+        return false;
+    };
+    let valid = |part: &str| {
+        !matches!(part, "" | "." | "..")
+            && part
+                .bytes()
+                .all(|b| b.is_ascii_alphanumeric() || matches!(b, b'-' | b'_' | b'.'))
+    };
+    valid(owner) && valid(repo)
 }

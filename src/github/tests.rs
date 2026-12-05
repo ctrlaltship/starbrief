@@ -69,7 +69,14 @@ fn both_rankings_share_the_page_and_break_ties_in_github_order() {
     let views = [Ranking::Trending, Ranking::StarsToday]
         .map(|rank| listing.rank(rank, NonZeroUsize::new(2).unwrap()));
     let mut json = Vec::new();
-    write_digest(&mut json, &views, Format::Json).unwrap();
+    write_digest(
+        &mut json,
+        &crate::digest::Digest {
+            views: views.into(),
+        },
+        Format::Json,
+    )
+    .unwrap();
     let json: serde_json::Value = serde_json::from_slice(&json).unwrap();
     let views = json["views"].as_array().unwrap();
     assert_eq!(views[0]["language"], serde_json::Value::Null);

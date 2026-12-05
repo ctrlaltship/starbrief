@@ -11,6 +11,8 @@ pub const HELP: &str = "\
 Daily GitHub Trending digests
 
 Usage: starbrief [digest] [OPTIONS]
+       starbrief notify <slack|teams> [OPTIONS]
+       starbrief notify --help
 
   --language NAME   GitHub language, or 'all' for the global page. Repeatable.
   --rank ORDER      trending (default), stars-today, or both
@@ -21,6 +23,8 @@ Usage: starbrief [digest] [OPTIONS]
 
 pub enum Command {
     Digest(Options),
+    Notify(crate::notify_command::Options),
+    NotifyHelp,
     Help,
     Version,
 }
@@ -42,6 +46,9 @@ pub fn parse(mut parser: Parser) -> Result<Command, lexopt::Error> {
         format: Format::Text,
     };
     let mut next = parser.next()?;
+    if matches!(&next, Some(Value(value)) if value == "notify") {
+        return crate::notify_command::parse(parser);
+    }
     if matches!(&next, Some(Value(value)) if value == "digest") {
         next = parser.next()?;
     }

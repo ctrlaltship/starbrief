@@ -1,0 +1,154 @@
+{
+  "text": "GitHub Trending\nRust  ·  Dec 5, 2026  ·  Top 2 per ranking\nGitHub’s ranking\n1. dmtrKovalenko/fframes  ·  +481 stars today\nprogrammatic video rendering framework that is actually fast\n2. google/comprehensive-rust  ·  +9 stars today\nThis is the Rust course used by the Android team at Google.\nMost stars gained today\n1. dmtrKovalenko/fframes  ·  +481 stars today\n2. trycua/cua  ·  +113 stars today\nScale computer-use 2.0 with open-source drivers, cross-OS sandboxes, and benchmarks for training, evaluation, and data generation.\nView Rust on GitHub Trending: https://github.com/trending/rust?since=daily",
+  "mrkdwn": false,
+  "unfurl_links": false,
+  "unfurl_media": false,
+  "blocks": [
+    {
+      "type": "header",
+      "text": {
+        "type": "plain_text",
+        "text": "GitHub Trending"
+      }
+    },
+    {
+      "type": "context",
+      "elements": [
+        {
+          "type": "plain_text",
+          "text": "Rust  ·  Dec 5, 2026  ·  Top 2 per ranking"
+        }
+      ]
+    },
+    {
+      "type": "divider"
+    },
+    {
+      "type": "rich_text",
+      "elements": [
+        {
+          "type": "rich_text_section",
+          "elements": [
+            {
+              "type": "text",
+              "text": "GitHub’s ranking",
+              "style": {
+                "bold": true
+              }
+            }
+          ]
+        },
+        {
+          "type": "rich_text_list",
+          "style": "ordered",
+          "elements": [
+            {
+              "type": "rich_text_section",
+              "elements": [
+                {
+                  "type": "link",
+                  "url": "https://github.com/dmtrKovalenko/fframes",
+                  "text": "dmtrKovalenko/fframes"
+                },
+                {
+                  "type": "text",
+                  "text": "  ·  +481 stars today"
+                },
+                {
+                  "type": "text",
+                  "text": "\nprogrammatic video rendering framework that is actually fast"
+                }
+              ]
+            },
+            {
+              "type": "rich_text_section",
+              "elements": [
+                {
+                  "type": "link",
+                  "url": "https://github.com/google/comprehensive-rust",
+                  "text": "google/comprehensive-rust"
+                },
+                {
+                  "type": "text",
+                  "text": "  ·  +9 stars today"
+                },
+                {
+                  "type": "text",
+                  "text": "\nThis is the Rust course used by the Android team at Google."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "divider"
+    },
+    {
+      "type": "rich_text",
+      "elements": [
+        {
+          "type": "rich_text_section",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Most stars gained today",
+              "style": {
+                "bold": true
+              }
+            }
+          ]
+        },
+        {
+          "type": "rich_text_list",
+          "style": "ordered",
+          "elements": [
+            {
+              "type": "rich_text_section",
+              "elements": [
+                {
+                  "type": "link",
+                  "url": "https://github.com/dmtrKovalenko/fframes",
+                  "text": "dmtrKovalenko/fframes"
+                },
+                {
+                  "type": "text",
+                  "text": "  ·  +481 stars today"
+                }
+              ]
+            },
+            {
+              "type": "rich_text_section",
+              "elements": [
+                {
+                  "type": "link",
+                  "url": "https://github.com/trycua/cua",
+                  "text": "trycua/cua"
+                },
+                {
+                  "type": "text",
+                  "text": "  ·  +113 stars today"
+                },
+                {
+                  "type": "text",
+                  "text": "\nScale computer-use 2.0 with open-source drivers, cross-OS sandboxes, and benchmarks for training, evaluation, and data generation."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "context",
+      "elements": [
+        {
+          "type": "mrkdwn",
+          "text": "<https://github.com/trending/rust?since=daily|View Rust on GitHub Trending>",
+          "verbatim": true
+        }
+      ]
+    }
+  ]
+}

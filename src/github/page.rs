@@ -87,14 +87,7 @@ impl TrendingPage {
 
 fn repository_name(href: &str) -> Option<&str> {
     let path = href.strip_prefix('/')?;
-    let (owner, repo) = path.split_once('/')?;
-    let valid = |part: &str| {
-        !matches!(part, "" | "." | "..")
-            && part
-                .bytes()
-                .all(|b| b.is_ascii_alphanumeric() || matches!(b, b'-' | b'_' | b'.'))
-    };
-    (valid(owner) && valid(repo)).then_some(path)
+    crate::digest::valid_repository_name(path).then_some(path)
 }
 
 fn daily_count(label: &str) -> Option<u64> {

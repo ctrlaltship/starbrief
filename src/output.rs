@@ -1,24 +1,24 @@
 use std::io::{self, Write};
 
-use crate::digest::View;
+use crate::digest::{Digest, Repository, View};
 
 pub enum Format {
     Text,
     Json,
 }
 
-pub fn write_digest(out: &mut impl Write, views: &[View<'_>], format: Format) -> io::Result<()> {
+pub fn write_digest(
+    out: &mut impl Write,
+    digest: &Digest<&Repository>,
+    format: Format,
+) -> io::Result<()> {
     match format {
         Format::Json => {
-            #[derive(serde::Serialize)]
-            struct Digest<'a> {
-                views: &'a [View<'a>],
-            }
-            serde_json::to_writer(&mut *out, &Digest { views })?;
+            serde_json::to_writer(&mut *out, digest)?;
             writeln!(out)
         }
         Format::Text => {
-            for (index, view) in views.iter().enumerate() {
+            for (index, view) in digest.views.iter().enumerate() {
                 if index > 0 {
                     writeln!(out)?;
                 }
@@ -29,12 +29,12 @@ pub fn write_digest(out: &mut impl Write, views: &[View<'_>], format: Format) ->
     }
 }
 
-fn write_view(out: &mut impl Write, view: &View<'_>) -> io::Result<()> {
+fn write_view(out: &mut impl Write, view: &View<&Repository>) -> io::Result<()> {
     writeln!(
         out,
         "{} · {}",
         view.ranking.label(),
-        view.language.unwrap_or("All languages")
+        view.language.as_deref().unwrap_or("All languages")
     )?;
     if view.repositories.is_empty() {
         return writeln!(out, "No trending repositories.");

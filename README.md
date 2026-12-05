@@ -2,7 +2,7 @@
   <img src="docs/assets/logo.svg" alt="starbrief" width="216">
 </p>
 
-<p align="center">GitHub Trending in your terminal. JSON for your daily digest.</p>
+<p align="center">GitHub Trending in your terminal, Slack, or Teams.</p>
 
 ## Install
 
@@ -20,6 +20,15 @@ starbrief --language rust --rank both
 starbrief --language all --language go --limit 3 --format json
 ```
 
-`trending` follows GitHub’s order. `stars-today` sorts the same page by stars gained today. `both` shows each ranking.
+`trending` follows GitHub’s ranking. `stars-today` sorts the same page by stars gained today. `both` shows each ranking.
 
-Defaults to the global top five. No token required.
+Defaults to the global top five. Scanning is token-free.
+
+## Notify
+
+```sh
+starbrief --rank both --limit 3 --format json > digest.json
+starbrief notify slack --input digest.json --render-only
+```
+
+[Send to Slack or Teams · Use CI-managed credentials](docs/notifications.md)

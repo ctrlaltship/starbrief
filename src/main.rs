@@ -1,8 +1,8 @@
 #![forbid(unsafe_code)]
 
 mod cli;
-mod digest;
 mod github;
+mod notify_command;
 mod output;
 
 use std::{
@@ -12,6 +12,7 @@ use std::{
 };
 
 use cli::Command;
+use starbrief::digest::{self, Digest};
 
 fn main() -> ExitCode {
     let command = match cli::parse(lexopt::Parser::from_env()) {
@@ -45,6 +46,8 @@ fn run(command: Command) -> Result<(), Box<dyn Error>> {
     match command {
         Command::Help => writeln!(out, "{}", cli::HELP)?,
         Command::Version => writeln!(out, "starbrief {}", env!("CARGO_PKG_VERSION"))?,
+        Command::Notify(options) => notify_command::run(options, &mut out)?,
+        Command::NotifyHelp => writeln!(out, "{}", notify_command::HELP)?,
         Command::Digest(options) => {
             let listings = github::scan(&options.scopes)?;
             let views: Vec<_> = listings
@@ -56,7 +59,7 @@ fn run(command: Command) -> Result<(), Box<dyn Error>> {
                         .map(|&ranking| listing.rank(ranking, options.limit))
                 })
                 .collect();
-            output::write_digest(&mut out, &views, options.format)?;
+            output::write_digest(&mut out, &Digest { views }, options.format)?;
         }
     }
     Ok(out.flush()?)
